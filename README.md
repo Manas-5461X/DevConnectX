@@ -1,4 +1,4 @@
-# DevConnect
+# DevConnect — Spring Boot Lab 01, Group C
 
 DevConnect is a RESTful backend service built with Spring Boot and PostgreSQL for connecting developers and software projects. It provides developer profile management, normalized skill indexing, project creation with role-based team memberships, and skill-based discovery across both developers and projects.
 
@@ -61,7 +61,7 @@ CREATE DATABASE devconnectc OWNER devconnect_c;
 
 ### Configuration
 
-Database credentials are externalized in [`src/main/resources/application.properties`](src/main/resources/application.properties) and are never hardcoded in source control. Configure them using either environment variables or a gitignored local properties file.
+The application reads database credentials from environment variables or a gitignored local properties file.
 
 **Option 1: Environment variables**
 
@@ -104,6 +104,16 @@ Run the full test suite (requires configured PostgreSQL credentials for `DevConn
 ```bash
 .\mvnw.cmd test
 ```
+
+### Verification results
+
+All 18 Maven tests passed. Against an isolated PostgreSQL database, all 22 HTTP requests in the collection returned their expected statuses across the 13 required endpoints.
+
+- Created, listed, retrieved, and updated developers and projects with PUT and PATCH. PATCH preserved omitted fields and cleared explicitly nullable fields.
+- Checked matching and nonmatching skill searches, project lookups by owner and member, missing IDs (404), and duplicate records (409).
+- Restarted the application and retrieved both developers, the updated project, and the member’s project list. Their responses matched the values recorded before restart.
+
+To repeat the HTTP checks, import the [Postman collection](DevConnectGroupC.postman_collection.json), set `baseUrl`, and run Developers followed by Projects. Use a fresh lab database for each full run because the duplicate checks use fixed sample emails, phone numbers, and project URLs. The three create requests save the generated IDs for subsequent requests.
 
 ## API Reference
 
@@ -267,5 +277,3 @@ Run the full test suite (requires configured PostgreSQL credentials for `DevConn
 | `400 Bad Request` | Missing/blank required fields, negative `yearsOfExperience`, or explicit `null` on a non-nullable field in `PATCH` |
 | `404 Not Found` | Developer, project, project owner, or member developer ID does not exist |
 | `409 Conflict` | Duplicate `email` / `phoneNumber`, duplicate `projectTitle` for the same owner, duplicate `gitHubUrl`, or duplicate `developerId` in project `members` |
-
-

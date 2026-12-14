@@ -6,9 +6,9 @@
   },
   "variable": [
     { "key": "baseUrl", "value": "http://localhost:8080" },
-    { "key": "devId", "value": "1" },
-    { "key": "devId2", "value": "2" },
-    { "key": "projectId", "value": "1" }
+    { "key": "devId", "value": "" },
+    { "key": "devId2", "value": "" },
+    { "key": "projectId", "value": "" }
   ],
   "item": [
     {
@@ -16,6 +16,23 @@
       "item": [
         {
           "name": "Create Developer (Owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset(\"devId\");",
+                  "pm.test(\"Created record has a generated ID\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const id = pm.response.json().id;",
+                  "  pm.expect(Number.isSafeInteger(id) && id > 0).to.equal(true);",
+                  "  pm.collectionVariables.set(\"devId\", String(id));",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -28,6 +45,23 @@
         },
         {
           "name": "Create Developer (Member)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset(\"devId2\");",
+                  "pm.test(\"Created record has a generated ID\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const id = pm.response.json().id;",
+                  "  pm.expect(Number.isSafeInteger(id) && id > 0).to.equal(true);",
+                  "  pm.collectionVariables.set(\"devId2\", String(id));",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -116,12 +150,29 @@
       "item": [
         {
           "name": "Create Project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset(\"projectId\");",
+                  "pm.test(\"Created record has a generated ID\", function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const id = pm.response.json().projectId;",
+                  "  pm.expect(Number.isSafeInteger(id) && id > 0).to.equal(true);",
+                  "  pm.collectionVariables.set(\"projectId\", String(id));",
+                  "});"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"projectTitle\": \"DevConnect API\",\n  \"projectDescription\": \"Developer collaboration platform built with Spring Boot.\",\n  \"projectOwnerId\": 1,\n  \"techStack\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"gitHubUrl\": \"https://github.com/devconnect/api\",\n  \"members\": [\n    { \"developerId\": 2, \"role\": \"MENTOR\" }\n  ]\n}"
+              "raw": "{\n  \"projectTitle\": \"DevConnect API\",\n  \"projectDescription\": \"Developer collaboration platform built with Spring Boot.\",\n  \"projectOwnerId\": {{devId}},\n  \"techStack\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"gitHubUrl\": \"https://github.com/devconnect/api\",\n  \"members\": [\n    { \"developerId\": {{devId2}}, \"role\": \"MENTOR\" }\n  ]\n}"
             },
             "url": "{{baseUrl}}/api/v1/projects"
           }
@@ -133,7 +184,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"projectTitle\": \"DevConnect API\",\n  \"projectDescription\": \"Duplicate title for same owner\",\n  \"projectOwnerId\": 1\n}"
+              "raw": "{\n  \"projectTitle\": \"DevConnect API\",\n  \"projectDescription\": \"Duplicate title for same owner\",\n  \"projectOwnerId\": {{devId}}\n}"
             },
             "url": "{{baseUrl}}/api/v1/projects"
           }
@@ -201,7 +252,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"projectTitle\": \"DevConnect Platform\",\n  \"projectDescription\": \"Full replacement description.\",\n  \"projectOwnerId\": 1,\n  \"techStack\": [\"Java\", \"Docker\"],\n  \"gitHubUrl\": \"https://github.com/devconnect/platform\",\n  \"members\": [\n    { \"developerId\": 2, \"role\": \"ADMIN\" }\n  ]\n}"
+              "raw": "{\n  \"projectTitle\": \"DevConnect Platform\",\n  \"projectDescription\": \"Full replacement description.\",\n  \"projectOwnerId\": {{devId}},\n  \"techStack\": [\"Java\", \"Docker\"],\n  \"gitHubUrl\": \"https://github.com/devconnect/platform\",\n  \"members\": [\n    { \"developerId\": {{devId2}}, \"role\": \"ADMIN\" }\n  ]\n}"
             },
             "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
           }
