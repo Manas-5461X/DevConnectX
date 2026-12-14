@@ -1,6 +1,8 @@
-# DevConnect — Spring Boot Lab 01, Group C
+# DevConnect
 
 DevConnect is a RESTful backend service built with Spring Boot and PostgreSQL for connecting developers and software projects. It provides developer profile management, normalized skill indexing, project creation with role-based team memberships, and skill-based discovery across both developers and projects.
+
+This project uses the Group C starter.
 
 ## Features
 
@@ -113,7 +115,7 @@ All 18 Maven tests passed. Against an isolated PostgreSQL database, all 22 HTTP 
 - Checked matching and nonmatching skill searches, project lookups by owner and member, missing IDs (404), and duplicate records (409).
 - Restarted the application and retrieved both developers, the updated project, and the member’s project list. Their responses matched the values recorded before restart.
 
-To repeat the HTTP checks, import the [Postman collection](DevConnectGroupC.postman_collection.json), set `baseUrl`, and run Developers followed by Projects. Use a fresh lab database for each full run because the duplicate checks use fixed sample emails, phone numbers, and project URLs. The three create requests save the generated IDs for subsequent requests.
+To repeat the HTTP checks, import the [Postman collection](DevConnect.postman_collection.json), set `baseUrl`, and run Developers followed by Projects. Use a fresh lab database for each full run because the duplicate checks use fixed sample emails, phone numbers, and project URLs. The three create requests save the generated IDs for subsequent requests.
 
 ## API Reference
 

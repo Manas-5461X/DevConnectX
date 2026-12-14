@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "DevConnect Group C API (Lab 01)",
-    "description": "Verification collection for Developer and Project modules (Group C).",
+    "name": "DevConnect API",
+    "description": "Verification collection for Developer and Project modules.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
