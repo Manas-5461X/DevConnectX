@@ -34,7 +34,8 @@ public class Project {
     @OneToMany(
             mappedBy = "project",
             fetch = FetchType.LAZY,
-            cascade = CascadeType.ALL
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
     private List<ProjectMember> members = new ArrayList<>();
 
@@ -47,15 +48,11 @@ public class Project {
     private List<Skill> techStack = new ArrayList<>();
 
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime projectCreatedAt;
 
     @Column(name = "github_url")
     private String gitHubUrl;
-
-    @ElementCollection(fetch = FetchType.LAZY)
-    @CollectionTable(name = "project_members")
-    private List<Long> memberIds;
 
     @PrePersist
     protected void onCreate() {
@@ -94,7 +91,7 @@ public class Project {
     }
 
     public void setSkills(List<String> skills) {
-        this.skills = skills;
+        this.skills = (skills == null) ? new ArrayList<>() : new ArrayList<>(skills);
     }
 
     public LocalDateTime getProjectCreatedAt() {
@@ -111,14 +108,6 @@ public class Project {
 
     public void setGitHubUrl(String gitHubUrl) {
         this.gitHubUrl = gitHubUrl;
-    }
-
-    public List<Long> getMemberIds() {
-        return memberIds;
-    }
-
-    public void setMemberIds(List<Long> memberIds) {
-        this.memberIds = memberIds;
     }
 
     public Developer getProjectOwner() {
@@ -142,6 +131,6 @@ public class Project {
     }
 
     public void setTechStack(List<Skill> techStack) {
-        this.techStack = techStack;
+        this.techStack = (techStack == null) ? new ArrayList<>() : new ArrayList<>(techStack);
     }
 }
